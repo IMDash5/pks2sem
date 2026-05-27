@@ -1,0 +1,196 @@
+<Window x:Class="LibraryApp.Views.BookEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{Binding WindowTitle}"
+        Height="520"
+        Width="480"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="#F8FAFC">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+
+        <Grid Margin="24">
+
+            <!-- ВНЕШНИЕ СТРОКИ -->
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Заголовок -->
+            <TextBlock Grid.Row="0"
+                       Text="{Binding WindowTitle}"
+                       FontSize="18"
+                       FontWeight="Bold"
+                       Foreground="#1E293B"
+                       Margin="0,0,0,20"/>
+
+            <!-- Форма -->
+            <Grid Grid.Row="1"
+                  Margin="0,0,0,20">
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="12"/>
+
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="12"/>
+
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="12"/>
+
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Название -->
+                <StackPanel Grid.Row="0">
+
+                    <Label Content="Название *"/>
+
+                    <TextBox Text="{Binding Title,
+                                            UpdateSourceTrigger=PropertyChanged}"/>
+
+                </StackPanel>
+
+                <!-- Автор и Жанр -->
+                <Grid Grid.Row="2">
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="16"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Автор -->
+                    <StackPanel Grid.Column="0">
+
+                        <Label Content="Автор *"/>
+
+                        <ComboBox ItemsSource="{Binding Authors}"
+                                  SelectedItem="{Binding SelectedAuthor}"
+                                  DisplayMemberPath="FullName"/>
+
+                    </StackPanel>
+
+                    <!-- Жанр -->
+                    <StackPanel Grid.Column="2">
+
+                        <Label Content="Жанр *"/>
+
+                        <ComboBox ItemsSource="{Binding Genres}"
+                                  SelectedItem="{Binding SelectedGenre}"
+                                  DisplayMemberPath="Name"/>
+
+                    </StackPanel>
+
+                </Grid>
+
+                <!-- ISBN и Год -->
+                <Grid Grid.Row="4">
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="16"/>
+                        <ColumnDefinition Width="140"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- ISBN -->
+                    <StackPanel Grid.Column="0">
+
+                        <Label Content="ISBN *"/>
+
+                        <TextBox Text="{Binding IsbnValue,
+                                                UpdateSourceTrigger=PropertyChanged}"/>
+
+                    </StackPanel>
+
+                    <!-- Год -->
+                    <StackPanel Grid.Column="2">
+
+                        <Label Content="Год публикации *"/>
+
+                        <TextBox Text="{Binding PublishYear,
+                                                UpdateSourceTrigger=PropertyChanged}"/>
+
+                    </StackPanel>
+
+                </Grid>
+
+                <!-- Количество -->
+                <StackPanel Grid.Row="6">
+
+                    <Label Content="Количество в наличии *"/>
+                    
+                    <TextBox Width="140"
+                            Height="32"
+                            HorizontalAlignment="Left"
+                            Padding="8,4"
+                            FontSize="14"
+                            Background="White"
+                            Foreground="Black"
+                            BorderBrush="#94A3B8"
+                            BorderThickness="1"
+                            VerticalContentAlignment="Center"
+                            Text="{Binding QuantityInStock,
+                                            UpdateSourceTrigger=PropertyChanged}">
+
+                        <TextBox.Style>
+                            <Style TargetType="TextBox">
+
+                                <Setter Property="Template">
+
+                                    <Setter.Value>
+
+                                        <ControlTemplate TargetType="TextBox">
+
+                                            <Border Background="{TemplateBinding Background}"
+                                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                                    CornerRadius="6">
+
+                                                <ScrollViewer x:Name="PART_ContentHost"
+                                                            Margin="4"/>
+
+                                            </Border>
+
+                                        </ControlTemplate>
+
+                                    </Setter.Value>
+
+                                </Setter>
+
+                            </Style>
+
+                        </TextBox.Style>
+
+                    </TextBox>
+
+                </StackPanel>
+
+            </Grid>
+
+            <!-- Кнопки -->
+            <StackPanel Grid.Row="2"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Right">
+
+                <Button Content="Отмена"
+                        Margin="0,0,8,0"
+                        Style="{StaticResource SecondaryButton}"
+                        Command="{Binding CancelCommand}"
+                        CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"/>
+
+                <Button Content="Сохранить"
+                        Style="{StaticResource PrimaryButton}"
+                        Command="{Binding SaveCommand}"
+                        CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"/>
+
+            </StackPanel>
+
+        </Grid>
+
+    </ScrollViewer>
+
+</Window>
